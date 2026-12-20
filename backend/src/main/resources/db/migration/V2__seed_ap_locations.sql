@@ -1,0 +1,22 @@
+-- AgriSync V2 Seed Data: Andhra Pradesh initial location hubs
+INSERT INTO location_hubs (name, district, mandal, latitude, longitude) VALUES
+('Guntur Town', 'Guntur', 'Guntur', 16.3067000, 80.4365000),
+('Tenali', 'Guntur', 'Tenali', 16.2428000, 80.6400000),
+('Mangalagiri', 'Guntur', 'Mangalagiri', 16.4307000, 80.5680000),
+('Ponnur', 'Guntur', 'Ponnur', 16.0680000, 80.5562000),
+('Narasaraopet', 'Palnadu', 'Narasaraopet', 16.2359000, 80.0490000),
+('Chilakaluripet', 'Palnadu', 'Chilakaluripet', 16.0892000, 80.1672000),
+('Sattenapalle', 'Palnadu', 'Sattenapalle', 16.3960000, 80.1510000),
+('Macherla', 'Palnadu', 'Macherla', 16.4760000, 79.4394000),
+('Kakinada Rural', 'Kakinada', 'Kakinada', 16.9891000, 82.2475000),
+('Samalkota', 'Kakinada', 'Samalkota', 17.0531000, 82.1763000),
+('Peddapuram', 'Kakinada', 'Peddapuram', 17.0772000, 82.1380000),
+('Pithapuram', 'Kakinada', 'Pithapuram', 17.1167000, 82.2535000),
+('Amalapuram', 'Konaseema', 'Amalapuram', 16.5787000, 82.0061000),
+('Ravulapalem', 'Konaseema', 'Ravulapalem', 16.7621000, 81.8405000),
+('Razole', 'Konaseema', 'Razole', 16.4737000, 81.8351000),
+('Mandapeta', 'Konaseema', 'Mandapeta', 16.8632000, 81.9293000),
+('Rajahmundry', 'East Godavari', 'Rajahmundry', 17.0005000, 81.8040000),
+('Kovvur', 'East Godavari', 'Kovvur', 17.0156000, 81.7279000),
+('Rajanagaram', 'East Godavari', 'Rajanagaram', 17.0793000, 81.9082000),
+('Korukonda', 'East Godavari', 'Korukonda', 17.1631000, 81.8256000);

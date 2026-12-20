@@ -1,0 +1,6 @@
+{
+  "name": "AgriSync",
+  "description": "Pay-per-use farm machinery rental and shared produce transport platform for smallholder farmers in Andhra Pradesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
