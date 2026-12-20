@@ -54,13 +54,6 @@ export function LoginPage() {
     }
   };
 
-  const fillDemo = (demoEmail: string) => {
-    setMode('login');
-    setEmail(demoEmail);
-    setPassword('AgriDemo@123');
-    setError('');
-  };
-
   return (
     <div className="max-w-lg mx-auto px-4 py-10 sm:py-14">
       <div className="bg-white border border-[#DCE2DA] rounded-2xl p-6 sm:p-8">
@@ -202,35 +195,7 @@ export function LoginPage() {
           </form>
         )}
 
-        {/* Quick demo fills */}
-        <div className="mt-7 pt-5 border-t border-[#ECEFE9]">
-          <p className="text-xs font-medium text-[#58675E] mb-2.5">Fill a demo account</p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => fillDemo('farmer@agrisync.in')}
-              className="py-2 px-2.5 text-xs font-semibold text-[#1E5C3A] bg-[#EDF4EF] rounded-lg hover:bg-[#E1EDE4] cursor-pointer"
-            >
-              Farmer
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo('owner@agrisync.in')}
-              className="py-2 px-2.5 text-xs font-semibold text-[#1E5C3A] bg-[#EDF4EF] rounded-lg hover:bg-[#E1EDE4] cursor-pointer"
-            >
-              Machine Owner
-            </button>
-            <button
-              type="button"
-              onClick={() => fillDemo('vehicle@agrisync.in')}
-              className="py-2 px-2.5 text-xs font-semibold text-[#1E5C3A] bg-[#EDF4EF] rounded-lg hover:bg-[#E1EDE4] cursor-pointer"
-            >
-              Vehicle Owner
-            </button>
-          </div>
-        </div>
-
-        <p className="mt-5 text-sm text-[#58675E] text-center">
+        <p className="mt-6 text-sm text-[#58675E] text-center">
           New to AgriSync?{' '}
           <Link to="/register" className="font-semibold text-[#1E5C3A] hover:underline">
             Create an account

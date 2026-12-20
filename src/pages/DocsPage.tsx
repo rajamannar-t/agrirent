@@ -9,36 +9,54 @@ interface OpenApiSpec {
       string,
       {
         summary: string;
-        parameters?: Array<{ name: string; in: string; example?: unknown }>;
         requestBody?: { example?: unknown };
-        responses?: Record<string, { description: string }>;
       }
     >
   >;
 }
 
 const FOLDER_STRUCTURE = `agrisync/
-├── backend/                          # Java 21 + Spring Boot + MySQL (VS Code ready)
-│   ├── pom.xml
-│   └── src/
-│       ├── main/resources/
-│       │   ├── application.properties  # DB, JWT, OpenRouteService placeholders
-│       │   └── db/migration/
-│       │       ├── V1__init.sql        # Full relational MySQL 8 schema
-│       │       └── V2__seed_ap_locations.sql
-│       ├── main/java/in/agrisync/
-│       │   ├── config/SecurityConfig.java
-│       │   ├── exception/GlobalExceptionHandler.java
-│       │   └── service/
-│       │       ├── EdfSchedulerService.java
-│       │       └── FfdBinPackingService.java
-│       └── test/java/in/agrisync/service/
-│           └── AlgorithmServicesTest.java
-├── server.ts                         # Live Express API (port 3000)
-└── src/                              # React + Vite + Tailwind + Axios + Router
-    ├── shared/algorithms.ts          # Tested EDF & FFD pure modules
-    ├── shared/algorithms.test.ts
-    └── pages/                        # Role dashboards, Nearby search, Transport, Docs`;
+├── server.ts                               # Express bootstrap (security headers, health, Vite/static)
+├── src/
+│   ├── shared/                             # Pure domain contracts & unit-tested algorithms
+│   │   ├── types.ts
+│   │   ├── locations.ts                    # AP hubs (Palnadu, Guntur, Kakinada, Konaseema, East Godavari)
+│   │   ├── algorithms.ts                   # EDF Scheduler, FFD Bin Packing, 30 km filter
+│   │   └── algorithms.test.ts              # node:test unit tests
+│   ├── server/                             # Modular live API layers
+│   │   ├── config/env.ts                   # Centralized env configuration
+│   │   ├── middleware/                     # JWT auth, RBAC, rate limit, sanitized error handler
+│   │   ├── services/distanceService.ts     # OpenRouteService matrix client + road fallback
+│   │   ├── routes/                         # auth, machines, bookings, transport, reviews, admin
+│   │   ├── store.ts                        # Scrypt hashing, HMAC-SHA256 JWT, atomic JSON store
+│   │   └── openapi.ts                      # OpenAPI 3.0 spec
+│   ├── lib/api.ts                          # Axios client with in-memory Bearer token
+│   ├── context/AuthContext.tsx
+│   ├── components/                         # Layout, MachineCard, AvailabilityCalendar, ProtectedRoute
+│   └── pages/                              # Home, Machines, Detail, Transport, Schedule, Dashboards
+└── backend/                                # Production Java 21 Spring Boot + MySQL (VS Code ready)
+    ├── pom.xml
+    ├── docker-compose.yml                  # MySQL 8.4 + healthcheck
+    └── src/
+        ├── main/resources/
+        │   ├── application.properties      # Dev env placeholders
+        │   ├── application-prod.properties # Strict prod profile
+        │   └── db/migration/
+        │       ├── V1__init.sql
+        │       ├── V2__seed_ap_locations.sql
+        │       └── V3__add_audit_and_constraints.sql
+        ├── main/java/in/agrisync/
+        │   ├── AgriSyncApplication.java
+        │   ├── config/                     # SecurityConfig, OpenApiConfig, AdminBootstrapRunner
+        │   ├── security/                   # JwtService, JwtAuthenticationFilter
+        │   ├── domain/enums/               # UserRole, MachineCategory, BookingStatus, ...
+        │   ├── domain/entity/              # User, LocationHub, Machine, Booking, Vehicle, Load, Review
+        │   ├── repository/                 # Spring Data JPA repositories
+        │   ├── dto/                        # Validated Java record DTOs
+        │   ├── service/                    # Auth, Machine, Booking, Transport, ORS, EDF, FFD
+        │   ├── controller/                 # REST controllers with @PreAuthorize RBAC
+        │   └── exception/GlobalExceptionHandler.java
+        └── test/java/in/agrisync/service/AlgorithmServicesTest.java`;
 
 export function DocsPage() {
   const [spec, setSpec] = useState<OpenApiSpec | null>(null);
@@ -53,9 +71,9 @@ export function DocsPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
       <div className="pb-6 border-b border-[#E1E6DE]">
-        <h1 className="text-3xl font-bold text-[#14231A]">REST API & Architecture</h1>
+        <h1 className="text-3xl font-bold text-[#14231A]">Architecture & REST API</h1>
         <p className="text-sm sm:text-base text-[#4A5A50] mt-2">
-          Live OpenAPI 3.0 contract and full Spring Boot Java 21 + Flyway MySQL project deliverables included in this repository.
+          Production-layered folder structure, Flyway MySQL migrations, Spring Boot Java 21 backend, and live OpenAPI 3.0 endpoints.
         </p>
       </div>
 
@@ -100,12 +118,12 @@ export function DocsPage() {
       </section>
 
       <section className="bg-white border border-[#E1E6DE] rounded-xl p-5 sm:p-6">
-        <h2 className="text-lg font-bold text-[#14231A]">Spring Boot local run guide</h2>
+        <h2 className="text-lg font-bold text-[#14231A]">Running the production Spring Boot stack in VS Code</h2>
         <ol className="mt-3 space-y-2 text-sm text-[#4A5A50] list-decimal list-inside">
-          <li>Open the project folder in VS Code with the Java Extension Pack installed.</li>
-          <li>Configure environment variables matching <code className="font-mono text-xs">backend/src/main/resources/application.properties</code>.</li>
-          <li>Start MySQL 8 — Flyway automatically runs <code className="font-mono text-xs">V1__init.sql</code> and <code className="font-mono text-xs">V2__seed_ap_locations.sql</code>.</li>
-          <li>Run <code className="font-mono text-xs">cd backend && mvn test && mvn spring-boot:run</code> to launch Swagger UI on port 8080.</li>
+          <li>Start MySQL 8.4 using <code className="font-mono text-xs">cd backend && docker compose up -d</code>.</li>
+          <li>Export <code className="font-mono text-xs">DB_USERNAME</code>, <code className="font-mono text-xs">DB_PASSWORD</code>, <code className="font-mono text-xs">JWT_SECRET</code> (32+ bytes), <code className="font-mono text-xs">ADMIN_INITIAL_PASSWORD</code>, and <code className="font-mono text-xs">OPENROUTESERVICE_API_KEY</code>.</li>
+          <li>Run <code className="font-mono text-xs">mvn test</code> to execute EDF &amp; FFD service tests.</li>
+          <li>Run <code className="font-mono text-xs">SPRING_PROFILES_ACTIVE=prod mvn spring-boot:run</code> — Flyway automatically applies V1, V2, and V3 migrations.</li>
         </ol>
       </section>
     </div>

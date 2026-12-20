@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { PublicUser, UserRole } from '../shared/types';
+import { ENV } from './config/env';
 import {
   INITIAL_BOOKINGS,
   INITIAL_MACHINES,
@@ -15,8 +16,7 @@ import {
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.join(DATA_DIR, 'agrisync-store.json');
 
-// Session signing secret: reads from process.env.JWT_SECRET or generates ephemeral key in memory
-const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
+const JWT_SECRET = ENV.JWT_SECRET;
 
 export function hashPassword(password: string, existingSalt?: string): { salt: string; hash: string } {
   const salt = existingSalt || crypto.randomBytes(16).toString('hex');
