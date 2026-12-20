@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import crypto from 'node:crypto';
-import { DISTRICT_OPTIONS, getDistrictCoordinates } from '../../shared/locations';
-import type { DistrictName, UserRole } from '../../shared/types';
+import { DISTRICT_OPTIONS, getDistrictCoordinates } from '../../../frontend/src/shared/locations';
+import type { DistrictName, UserRole } from '../../../frontend/src/shared/types';
 import { ENV } from '../config/env';
 import { requireAuth, type AuthenticatedRequest } from '../middleware/auth';
 import { rateLimitAuth } from '../middleware/rateLimit';

@@ -2,16 +2,16 @@ import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
 import { createServer as createViteServer } from 'vite';
-import { AP_LOCATION_HUBS, DISTRICT_OPTIONS } from './src/shared/locations';
-import { ENV } from './src/server/config/env';
-import { errorHandler, securityHeaders } from './src/server/middleware/errorHandler';
-import { AGRISYNC_OPENAPI_SPEC } from './src/server/openapi';
-import { loadStore } from './src/server/store';
-import { authRoutes } from './src/server/routes/authRoutes';
-import { machineRoutes } from './src/server/routes/machineRoutes';
-import { bookingRoutes } from './src/server/routes/bookingRoutes';
-import { transportRoutes, vehicleRoutes } from './src/server/routes/transportRoutes';
-import { adminRoutes, reviewRoutes } from './src/server/routes/adminRoutes';
+import { AP_LOCATION_HUBS, DISTRICT_OPTIONS } from '../../frontend/src/shared/locations';
+import { ENV } from './config/env';
+import { errorHandler, securityHeaders } from './middleware/errorHandler';
+import { AGRISYNC_OPENAPI_SPEC } from './openapi';
+import { loadStore } from './store';
+import { authRoutes } from './routes/authRoutes';
+import { machineRoutes } from './routes/machineRoutes';
+import { bookingRoutes } from './routes/bookingRoutes';
+import { transportRoutes, vehicleRoutes } from './routes/transportRoutes';
+import { adminRoutes, reviewRoutes } from './routes/adminRoutes';
 
 async function bootstrap() {
   const app = express();
@@ -64,7 +64,7 @@ async function bootstrap() {
   if (isProd) {
     const distDir = path.resolve('dist');
     app.use(express.static(distDir));
-    app.use('/src/assets', express.static(path.resolve('src/assets')));
+    app.use('/src/assets', express.static(path.resolve('frontend/src/assets')));
     app.get('*', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'));
     });

@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
-import type { UserRole } from '../../shared/types';
+import type { UserRole } from '../../../frontend/src/shared/types';
 import { verifyJwt, type TokenPayload } from '../store';
 
 export interface AuthenticatedRequest extends Request {

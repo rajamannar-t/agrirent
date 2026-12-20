@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import type { PublicUser, UserRole } from '../shared/types';
+import type { PublicUser, UserRole } from '../../frontend/src/shared/types';
 import { ENV } from './config/env';
 import {
   INITIAL_BOOKINGS,

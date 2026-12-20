@@ -6,47 +6,56 @@ Production-structured farm machinery rental and shared produce transport platfor
 
 ```text
 agrisync/
-├── server.ts                               # Live Express bootstrap (security headers, health, Vite/static)
-├── src/
-│   ├── shared/                             # Shared domain types & unit-tested algorithms
-│   │   ├── types.ts
-│   │   ├── locations.ts                    # AP hubs & calibrated road-distance fallback
-│   │   ├── algorithms.ts                   # EDF Scheduler, FFD Bin Packing, 30 km filter
-│   │   └── algorithms.test.ts              # node:test unit tests
-│   ├── server/                             # Modular live API layers
-│   │   ├── config/env.ts                   # Centralized env configuration
-│   │   ├── middleware/                     # auth.ts (JWT/RBAC), rateLimit.ts, errorHandler.ts
-│   │   ├── services/distanceService.ts     # OpenRouteService matrix client
-│   │   ├── routes/                         # authRoutes, machineRoutes, bookingRoutes, transportRoutes, adminRoutes
-│   │   ├── store.ts                        # Scrypt hashing, HMAC-SHA256 JWT, atomic persistence
-│   │   └── openapi.ts                      # OpenAPI 3.0 specification
-│   ├── lib/api.ts                          # Axios instance with in-memory Bearer token
-│   ├── context/AuthContext.tsx             # Role-aware auth state
-│   ├── components/                         # Layout, MachineCard, AvailabilityCalendar, ProtectedRoute
-│   └── pages/                              # Home, Machines, Detail, Transport, Schedule, Dashboards, Docs
-└── backend/                                # Complete Java 21 Spring Boot + MySQL backend (VS Code ready)
-    ├── pom.xml
-    ├── docker-compose.yml                  # MySQL 8.4 container with healthcheck
-    └── src/
-        ├── main/resources/
-        │   ├── application.properties      # Dev profile placeholders
-        │   ├── application-prod.properties # Strict production profile
-        │   └── db/migration/
-        │       ├── V1__init.sql
-        │       ├── V2__seed_ap_locations.sql
-        │       └── V3__add_audit_and_constraints.sql
-        ├── main/java/in/agrisync/
-        │   ├── AgriSyncApplication.java
-        │   ├── config/                     # SecurityConfig, OpenApiConfig, AdminBootstrapRunner
-        │   ├── security/                   # JwtService, JwtAuthenticationFilter
-        │   ├── domain/enums/               # UserRole, MachineCategory, VehicleType, BookingStatus, ...
-        │   ├── domain/entity/              # User, LocationHub, Machine, Booking, Vehicle, TransportLoad, Review
-        │   ├── repository/                 # Spring Data JPA repositories
-        │   ├── dto/                        # Validated Java record DTOs
-        │   ├── service/                    # Auth, Machine, Booking, Transport, OpenRouteService, EDF, FFD
-        │   ├── controller/                 # REST controllers with @PreAuthorize RBAC
-        │   └── exception/GlobalExceptionHandler.java
-        └── test/java/in/agrisync/service/AlgorithmServicesTest.java
+├── frontend/                               # Standalone React + Vite + Tailwind CSS app
+│   ├── index.html
+│   ├── package.json                        # Run independently in VS Code
+│   ├── tsconfig.json
+│   ├── vite.config.ts                      # Proxies /api -> http://localhost:8080
+│   └── src/
+│       ├── shared/                         # Shared domain types & unit-tested algorithms
+│       │   ├── types.ts
+│       │   ├── locations.ts                # AP hubs & calibrated road-distance fallback
+│       │   ├── algorithms.ts               # EDF Scheduler, FFD Bin Packing, 30 km filter
+│       │   └── algorithms.test.ts          # node:test unit tests
+│       ├── assets/images/                  # Machine & transport photography
+│       ├── lib/api.ts                      # Axios instance with in-memory Bearer token
+│       ├── context/AuthContext.tsx         # Role-aware auth state
+│       ├── components/                     # Layout, MachineCard, AvailabilityCalendar, ProtectedRoute
+│       └── pages/                          # Home, Machines, Detail, Transport, Schedule, Dashboards, Docs
+├── backend/                                # All backend code in one folder
+│   ├── pom.xml                             # Java 21 Spring Boot + MySQL backend (VS Code ready)
+│   ├── docker-compose.yml                  # MySQL 8.4 container with healthcheck
+│   ├── src/
+│   │   ├── main/resources/
+│   │   │   ├── application.properties      # Dev profile placeholders
+│   │   │   ├── application-prod.properties # Strict production profile
+│   │   │   └── db/migration/
+│   │   │       ├── V1__init.sql
+│   │   │       ├── V2__seed_ap_locations.sql
+│   │   │       └── V3__add_audit_and_constraints.sql
+│   │   ├── main/java/in/agrisync/
+│   │   │   ├── AgriSyncApplication.java
+│   │   │   ├── config/                     # SecurityConfig, OpenApiConfig, AdminBootstrapRunner
+│   │   │   ├── security/                   # JwtService, JwtAuthenticationFilter
+│   │   │   ├── domain/enums/               # UserRole, MachineCategory, VehicleType, BookingStatus, ...
+│   │   │   ├── domain/entity/              # User, LocationHub, Machine, Booking, Vehicle, TransportLoad, Review
+│   │   │   ├── repository/                 # Spring Data JPA repositories
+│   │   │   ├── dto/                        # Validated Java record DTOs
+│   │   │   ├── service/                    # Auth, Machine, Booking, Transport, OpenRouteService, EDF, FFD
+│   │   │   ├── controller/                 # REST controllers with @PreAuthorize RBAC
+│   │   │   └── exception/GlobalExceptionHandler.java
+│   │   └── test/java/in/agrisync/service/AlgorithmServicesTest.java
+│   └── preview-server/                     # Node/Express API mirroring Spring Boot for live preview
+│       ├── server.ts                       # Express + Vite host bootstrap (port 3000)
+│       ├── config/env.ts                   # Centralized env configuration
+│       ├── middleware/                     # auth.ts (JWT/RBAC), rateLimit.ts, errorHandler.ts
+│       ├── services/distanceService.ts     # OpenRouteService matrix client
+│       ├── routes/                         # authRoutes, machineRoutes, bookingRoutes, transportRoutes, adminRoutes
+│       ├── store.ts                        # Scrypt hashing, HMAC-SHA256 JWT, atomic persistence
+│       └── openapi.ts                      # OpenAPI 3.0 specification
+├── package.json                            # Root host config for preview runtime
+├── vite.config.ts                          # Root Vite config pointing to frontend/
+└── tsconfig.json
 ```
 
 ## Running the Spring Boot + MySQL Stack (VS Code)
@@ -75,6 +84,20 @@ export OPENROUTESERVICE_API_KEY="<your-ors-key>"
 ```bash
 mvn test
 mvn spring-boot:run
+```
+
+4. Run the standalone React frontend (in a separate terminal):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend algorithm unit tests can be run directly with:
+
+```bash
+npx tsx --test frontend/src/shared/algorithms.test.ts
 ```
 
 ## Core REST Endpoints

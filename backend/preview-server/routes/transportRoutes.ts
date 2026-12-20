@@ -1,7 +1,7 @@
 import { Router } from 'express';
-import { DISTRICT_OPTIONS, getDistrictCoordinates } from '../../shared/locations';
-import { packLoadsFFD } from '../../shared/algorithms';
-import type { DistrictName, VehicleType } from '../../shared/types';
+import { DISTRICT_OPTIONS, getDistrictCoordinates } from '../../../frontend/src/shared/locations';
+import { packLoadsFFD } from '../../../frontend/src/shared/algorithms';
+import type { DistrictName, VehicleType } from '../../../frontend/src/shared/types';
 import { requireAuth, requireRoles, type AuthenticatedRequest } from '../middleware/auth';
 import { loadStore, saveStore } from '../store';
 import { IMG_VEHICLE } from '../seedData';

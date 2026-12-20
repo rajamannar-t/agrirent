@@ -1,4 +1,4 @@
-import { estimateDriveMinutes, estimateRoadDistanceKm } from '../../shared/locations';
+import { estimateDriveMinutes, estimateRoadDistanceKm } from '../../../frontend/src/shared/locations';
 import { ENV } from '../config/env';
 
 export interface DistanceEntry {

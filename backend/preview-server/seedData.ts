@@ -4,7 +4,7 @@ import type {
   Review,
   TransportLoad,
   Vehicle,
-} from '../shared/types';
+} from '../../frontend/src/shared/types';
 
 export const IMG_HERO = '/src/assets/images/hero_ap_farmland_1797737224545.jpg';
 export const IMG_TRACTOR = '/src/assets/images/machine_tractor_1797737227157.jpg';

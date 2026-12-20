@@ -4,13 +4,13 @@ import {
   estimateDriveMinutes,
   estimateRoadDistanceKm,
   getDistrictCoordinates,
-} from '../../shared/locations';
+} from '../../../frontend/src/shared/locations';
 import {
   filterAndSortNearbyMachines,
   scheduleBookingsEDF,
   type MachineSortOption,
-} from '../../shared/algorithms';
-import type { DistrictName, MachineCategory } from '../../shared/types';
+} from '../../../frontend/src/shared/algorithms';
+import type { DistrictName, MachineCategory } from '../../../frontend/src/shared/types';
 import { ENV } from '../config/env';
 import { requireAuth, requireRoles, type AuthenticatedRequest } from '../middleware/auth';
 import { getRoadDistanceMatrix } from '../services/distanceService';

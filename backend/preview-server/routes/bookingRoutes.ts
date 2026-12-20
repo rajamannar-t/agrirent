@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { scheduleBookingsEDF } from '../../shared/algorithms';
-import type { BookingStatus } from '../../shared/types';
+import { scheduleBookingsEDF } from '../../../frontend/src/shared/algorithms';
+import type { BookingStatus } from '../../../frontend/src/shared/types';
 import { requireAuth, requireRoles, type AuthenticatedRequest } from '../middleware/auth';
 import { loadStore, saveStore } from '../store';
 

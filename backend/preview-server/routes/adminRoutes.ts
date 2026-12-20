@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { packLoadsFFD } from '../../shared/algorithms';
+import { packLoadsFFD } from '../../../frontend/src/shared/algorithms';
 import { requireAuth, requireRoles, type AuthenticatedRequest } from '../middleware/auth';
 import { loadStore, saveStore, toPublicUser } from '../store';
 
